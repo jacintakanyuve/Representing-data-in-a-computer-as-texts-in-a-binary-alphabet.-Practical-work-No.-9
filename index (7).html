@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 7 класс — Представление данных в компьютере как текстов в двоичном алфавите. Практическая работа 9 (04.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #1d4ed8;
+      --secondary-light: #dbeafe;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(19px, 3.8vw, 26px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #ccfbf1;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #0f766e, #2563eb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 50px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.done {
+      border-color: #5eead4;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Simulator */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #5eead4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      min-width: 48px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .code-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .code-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .code-card h4 {
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .code-card .big-bin {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+      word-break: break-all;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 250px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">7 класс</span>
+        <span class="badge">Дата урока: 04.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Представление данных в компьютере как текстов в двоичном алфавите. Практическая работа № 9. Определение кода символа в разных кодировках в текстовом процессоре</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите двоичное кодирование текстов, сравните ASCII, Windows-1251, КОИ8-Р и Unicode, выполните Практическую работу № 9 и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Двоичный алфавит и таблицы кодировок</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Теория и карта</span>
+        <small>Двоичный код и кодировки (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Практическая № 9</span>
+        <small>Текстовый процессор и коды (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 тренажёра по кодам (13 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Почему компьютер хранит любые данные в двоичном алфавите?</h2>
+        <p>В памяти компьютера все виды информации — тексты, числа, изображения, звук и видео — представлены в виде последовательностей символов <strong>двоичного алфавита</strong>, состоящего всего из двух знаков: <strong>0</strong> и <strong>1</strong>.</p>
+        <p>Один разряд двоичного кода называется <strong>битом</strong> (от англ. <em>binary digit</em>), а группа из 8 последовательных битов — <strong>байтом</strong> (<code>1 байт = 8 бит</code>). Электронным схемам компьютера надёжнее и быстрее различать всего два состояния: «есть напряжение / нет напряжения» (1 или 0).</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Схема кодирования текстовых данных в компьютере">
+            <rect x="195" y="10" width="370" height="48" rx="12" fill="#0f766e"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">ДВОИЧНОЕ КОДИРОВАНИЕ ТЕКСТА</text>
+            <text x="380" y="49" text-anchor="middle" fill="#ccfbf1" font-size="12">Символ &rarr; Кодовая таблица &rarr; Двоичный код (0 и 1)</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">ASCII (0–127)</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Windows-1251</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">КОИ8-Р (KOI8-R)</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Unicode</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• 7 бит (128 символов)</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">• Латиница, цифры,</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">знаки препинания</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• 8 бит = 1 байт (256)</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• Кириллица по алфавиту</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• А = 192, а = 224</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• 8 бит = 1 байт (256)</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• Русские буквы по</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">звучанию с латиницей</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• UTF-16 (2 байта)</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• UTF-8 (1–4 байта)</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Все алфавиты мира</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы подробно изучить устройство кодовых таблиц и причины появления «кракозябр».
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Кодовая таблица и формула N = 2<sup>i</sup></span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Базовая таблица ASCII (0–127)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Расширенные 8-битные (128–255)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Стандарт Unicode (UTF-8 / UTF-16)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Почему возникают «кракозябры»?</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Расчёт объёма текстового файла</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнение основных кодировок текстовой информации</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Кодировка</th>
+                <th>Разрядность (вес 1 символа)</th>
+                <th>Макс. число символов</th>
+                <th>Код латинской «A»</th>
+                <th>Код русской «А»</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ASCII (базовая)</strong></td>
+                <td>7 бит (в памяти — 1 байт)</td>
+                <td>128 (коды 0–127)</td>
+                <td>65 (<code>01000001</code>)</td>
+                <td>Отсутствует в базовой части</td>
+              </tr>
+              <tr>
+                <td><strong>Windows-1251 (CP1251)</strong></td>
+                <td>8 бит (1 байт)</td>
+                <td>256 (коды 0–255)</td>
+                <td>65 (<code>01000001</code>)</td>
+                <td>192 (<code>11000000</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>КОИ8-Р (KOI8-R)</strong></td>
+                <td>8 бит (1 байт)</td>
+                <td>256 (коды 0–255)</td>
+                <td>65 (<code>01000001</code>)</td>
+                <td>225 (<code>11100001</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Unicode (UTF-16)</strong></td>
+                <td>16 бит (2 байта)</td>
+                <td>65 536 (базовая плоскость)</td>
+                <td>65 (<code>U+0041</code>)</td>
+                <td>1040 (<code>U+0410</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Практическая работа № 9 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Практическая работа № 9. Определение кода символа в текстовом процессоре</h2>
+        <p><strong>Цель работы:</strong> научиться находить числовые (десятичные и шестнадцатеричные) и двоичные коды символов в различных кодировках (ASCII, Windows-1251, КОИ8-Р, Unicode) с помощью инструментов текстового процессора.</p>
+
+        <div class="step-controls" id="pwButtons">
+          <button class="step-chip active" onclick="setPwStep(0, this)">Способ 1: Вставка символа (Word / Writer)</button>
+          <button class="step-chip" onclick="setPwStep(1, this)">Способ 2: Горячая клавиша Alt + X</button>
+          <button class="step-chip" onclick="setPwStep(2, this)">Способ 3: Ввод по Alt-коду (Windows-1251)</button>
+        </div>
+
+        <div class="mm-detail-box" id="pwDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивный лабораторный стенд «Коды символов в 4 кодировках»</h2>
+        <p>Введите любой один символ с клавиатуры (русскую или английскую букву, цифру, знак <code>©</code>, <code>€</code>, пробел) или нажмите на готовую кнопку — стенд мгновенно покажет его коды во всех изучаемых таблицах для заполнения отчёта по Практической работе № 9:</p>
+
+        <div class="sim-box">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="charInput">Введите один символ для исследования:</label>
+              <input type="text" id="charInput" class="text-input" maxlength="1" value="А" oninput="inspectChar(this.value)" style="font-size: 22px; font-weight: 700; text-align: center;">
+            </div>
+            <div class="calc-field">
+              <label>Быстрый выбор контрольных символов Практической № 9:</label>
+              <div class="preset-row" style="margin: 0;">
+                <button class="preset-btn active" onclick="pickPreset('А', this)">А (рус)</button>
+                <button class="preset-btn" onclick="pickPreset('A', this)">A (лат)</button>
+                <button class="preset-btn" onclick="pickPreset('а', this)">а (рус)</button>
+                <button class="preset-btn" onclick="pickPreset('Ё', this)">Ё</button>
+                <button class="preset-btn" onclick="pickPreset('Я', this)">Я</button>
+                <button class="preset-btn" onclick="pickPreset('5', this)">5</button>
+                <button class="preset-btn" onclick="pickPreset('©', this)">©</button>
+                <button class="preset-btn" onclick="pickPreset('€', this)">€</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-cards-grid" id="charCodeCards"></div>
+          <div class="callout" id="charNoteBox" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Интерактивный практикум &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Practical Work 9 Verification Table -->
+      <div class="card">
+        <h2>Тренажёр 1. Отчёт по Практической работе № 9 (сопоставление свойств кодировок)</h2>
+        <p>Определите, для какой кодировки (или свойства) характерно каждое из 6 утверждений:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить распределение</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Character Code Calculation & Binary Decoding -->
+      <div class="card">
+        <h2>Тренажёр 2. Определение кодов символов без таблицы (алфавитный сдвиг и двоичный код)</h2>
+        <p>В таблицах ASCII, Windows-1251 и Unicode буквы идут строго по алфавиту (кроме буквы Ё). Выполните 3 расчётных задания Практической работы № 9:</p>
+
+        <div class="callout-info">
+          <strong>Опорные коды:</strong><br>
+          • В ASCII: латинская заглавная <code>A = 65</code>, цифра <code>0 = 48</code>.<br>
+          • В Windows-1251: русская заглавная <code>А = 192</code> (далее Б, В, Г, Д, Е...).<br>
+          • В двоичной системе: <code>01000010<sub>2</sub> = 66<sub>10</sub></code> (буква B).
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="dec1">1. Десятичный код латинской буквы «E» в ASCII:</label>
+            <input type="text" id="dec1" class="text-input" placeholder="Введите число (например: 69)">
+          </div>
+          <div class="calc-field">
+            <label for="dec2">2. Десятичный код русской буквы «Д» в Windows-1251:</label>
+            <input type="text" id="dec2" class="text-input" placeholder="Введите число (например: 196)">
+          </div>
+          <div class="calc-field">
+            <label for="dec3">3. Какая латинская буква имеет двоичный код 01000011<sub>2</sub> (67)?</label>
+            <input type="text" id="dec3" class="text-input" placeholder="Введите 1 латинскую букву">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkCodeCalcTask()">Проверить коды символов</button>
+        <div class="feedback-box" id="codeCalcFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Text Information Volume -->
+      <div class="card">
+        <h2>Тренажёр 3. Расчёт информационного объёма текста в разных кодировках</h2>
+        <p><strong>Задача:</strong> дано предложение <code>Информатика — это просто.</code>, содержащее ровно <strong>25 символов</strong> (включая пробелы, тире и точку).</p>
+        <p>Рассчитайте объём этого сообщения из <strong>25 символов</strong> в кодировке <strong>Windows-1251 (8 бит/символ)</strong> и в кодировке <strong>Unicode UTF-16 (16 бит/символ)</strong>:</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="volWinBytes">1. Объём в Windows-1251 (в байтах):</label>
+            <select id="volWinBytes">
+              <option value="">-- Выберите значение --</option>
+              <option value="20">20 байт</option>
+              <option value="25">25 байт</option>
+              <option value="50">50 байт</option>
+              <option value="200">200 байт</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="volUniBytes">2. Объём в Unicode UTF-16 (в байтах):</label>
+            <select id="volUniBytes">
+              <option value="">-- Выберите значение --</option>
+              <option value="25">25 байт</option>
+              <option value="40">40 байт</option>
+              <option value="50">50 байт</option>
+              <option value="100">100 байт</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="volUniBits">3. Объём в Unicode UTF-16 (в битах):</label>
+            <select id="volUniBits">
+              <option value="">-- Выберите значение --</option>
+              <option value="200">200 бит</option>
+              <option value="320">320 бит</option>
+              <option value="400">400 бит</option>
+              <option value="800">800 бит</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkVolumeTask()">Проверить расчёт объёма</button>
+        <div class="feedback-box" id="volumeFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока и Практической работе № 9</h2>
+        <p>Ответьте на 7 вопросов, чтобы закрепить материал и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Волков Егор">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="7 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">7 класс</span></p>
+          <p><strong>Тема урока:</strong> Представление данных в компьютере как текстов в двоичном алфавите. Практическая работа № 9</p>
+          <p><strong>Дата проведения урока:</strong> 04.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Precomputed accurate encoding tables
+    const CP1251_MAP = {"A": 65, "B": 66, "C": 67, "D": 68, "E": 69, "F": 70, "G": 71, "H": 72, "I": 73, "J": 74, "K": 75, "L": 76, "M": 77, "N": 78, "O": 79, "P": 80, "Q": 81, "R": 82, "S": 83, "T": 84, "U": 85, "V": 86, "W": 87, "X": 88, "Y": 89, "Z": 90, "a": 97, "b": 98, "c": 99, "d": 100, "e": 101, "f": 102, "g": 103, "h": 104, "i": 105, "j": 106, "k": 107, "l": 108, "m": 109, "n": 110, "o": 111, "p": 112, "q": 113, "r": 114, "s": 115, "t": 116, "u": 117, "v": 118, "w": 119, "x": 120, "y": 121, "z": 122, "0": 48, "1": 49, "2": 50, "3": 51, "4": 52, "5": 53, "6": 54, "7": 55, "8": 56, "9": 57, " ": 32, "!": 33, "?": 63, ".": 46, ",": 44, ":": 58, ";": 59, "-": 45, "+": 43, "*": 42, "/": 47, "=": 61, "(": 40, ")": 41, "[": 91, "]": 93, "@": 64, "#": 35, "№": 185, "$": 36, "%": 37, "©": 169, "€": 136, "«": 171, "»": 187, "А": 192, "Б": 193, "В": 194, "Г": 195, "Д": 196, "Е": 197, "Ё": 168, "Ж": 198, "З": 199, "И": 200, "Й": 201, "К": 202, "Л": 203, "М": 204, "Н": 205, "О": 206, "П": 207, "Р": 208, "С": 209, "Т": 210, "У": 211, "Ф": 212, "Х": 213, "Ц": 214, "Ч": 215, "Ш": 216, "Щ": 217, "Ъ": 218, "Ы": 219, "Ь": 220, "Э": 221, "Ю": 222, "Я": 223, "а": 224, "б": 225, "в": 226, "г": 227, "д": 228, "е": 229, "ё": 184, "ж": 230, "з": 231, "и": 232, "й": 233, "к": 234, "л": 235, "м": 236, "н": 237, "о": 238, "п": 239, "р": 240, "с": 241, "т": 242, "у": 243, "ф": 244, "х": 245, "ц": 246, "ч": 247, "ш": 248, "щ": 249, "ъ": 250, "ы": 251, "ь": 252, "э": 253, "ю": 254, "я": 255};
+    const KOI8R_MAP = {"A": 65, "B": 66, "C": 67, "D": 68, "E": 69, "F": 70, "G": 71, "H": 72, "I": 73, "J": 74, "K": 75, "L": 76, "M": 77, "N": 78, "O": 79, "P": 80, "Q": 81, "R": 82, "S": 83, "T": 84, "U": 85, "V": 86, "W": 87, "X": 88, "Y": 89, "Z": 90, "a": 97, "b": 98, "c": 99, "d": 100, "e": 101, "f": 102, "g": 103, "h": 104, "i": 105, "j": 106, "k": 107, "l": 108, "m": 109, "n": 110, "o": 111, "p": 112, "q": 113, "r": 114, "s": 115, "t": 116, "u": 117, "v": 118, "w": 119, "x": 120, "y": 121, "z": 122, "0": 48, "1": 49, "2": 50, "3": 51, "4": 52, "5": 53, "6": 54, "7": 55, "8": 56, "9": 57, " ": 32, "!": 33, "?": 63, ".": 46, ",": 44, ":": 58, ";": 59, "-": 45, "+": 43, "*": 42, "/": 47, "=": 61, "(": 40, ")": 41, "[": 91, "]": 93, "@": 64, "#": 35, "№": null, "$": 36, "%": 37, "©": 191, "€": null, "«": null, "»": null, "А": 225, "Б": 226, "В": 247, "Г": 231, "Д": 228, "Е": 229, "Ё": 179, "Ж": 246, "З": 250, "И": 233, "Й": 234, "К": 235, "Л": 236, "М": 237, "Н": 238, "О": 239, "П": 240, "Р": 242, "С": 243, "Т": 244, "У": 245, "Ф": 230, "Х": 232, "Ц": 227, "Ч": 254, "Ш": 251, "Щ": 253, "Ъ": 255, "Ы": 249, "Ь": 248, "Э": 252, "Ю": 224, "Я": 241, "а": 193, "б": 194, "в": 215, "г": 199, "д": 196, "е": 197, "ё": 163, "ж": 214, "з": 218, "и": 201, "й": 202, "к": 203, "л": 204, "м": 205, "н": 206, "о": 207, "п": 208, "р": 210, "с": 211, "т": 212, "у": 213, "ф": 198, "х": 200, "ц": 195, "ч": 222, "ш": 219, "щ": 221, "ъ": 223, "ы": 217, "ь": 216, "э": 220, "ю": 192, "я": 209};
+
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Двоичный алфавит и таблицы кодировок",
+      2: "Этап 2 из 4: Практическая работа № 9 и лабораторный стенд",
+      3: "Этап 3 из 4: Интерактивный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Кодовая таблица и формула мощности алфавита",
+        body: "<p><strong>Кодовая таблица</strong> — это соглашение, которое ставит в соответствие каждому печатному или управляющему символу его уникальный числовой (двоичный) код.</p><ul><li>Если на один символ отводится <em>i</em> бит, то можно закодировать <code>N = 2<sup>i</sup></code> различных символов.</li><li>Для 8 бит (1 байта): <code>N = 2<sup>8</sup> = 256</code> символов (номера от 0 до 255).</li></ul>"
+      },
+      {
+        title: "2. Базовая таблица ASCII (коды от 0 до 127)",
+        body: "<p><strong>ASCII</strong> (American Standard Code for Information Interchange) — международный фундамент всех современных кодировок.</p><ul><li><strong>Коды 0–31:</strong> управляющие символы (перевод строки, табуляция, звуковой сигнал).</li><li><strong>Коды 32–127:</strong> пробел (32), цифры <code>0–9</code> (48–57), заглавные латинские буквы <code>A–Z</code> (65–90), строчные <code>a–z</code> (97–122) и знаки препинания.</li></ul>"
+      },
+      {
+        title: "3. Расширенные 8-битные таблицы (коды 128–255)",
+        body: "<p>Вторая половина байта (128 кодов) используется для национальных алфавитов. В России исторически применялись разные таблицы:</p><ul><li><strong>Windows-1251 (CP1251):</strong> русские буквы идут строго по алфавиту (<code>А = 192</code> &hellip; <code>Я = 223</code>, <code>а = 224</code> &hellip; <code>я = 255</code>), кроме <code>Ё = 168</code> и <code>ё = 184</code>.</li><li><strong>КОИ8-Р (KOI8-R):</strong> популярна в Unix и электронной почте; кириллица расставлена по фонетическому сходству с латиницей (<code>а = 193</code>, <code>А = 225</code>).</li></ul>"
+      },
+      {
+        title: "4. Универсальный стандарт Unicode (UTF-16 и UTF-8)",
+        body: "<p>Чтобы в одном документе можно было одновременно писать на русском, английском, греческом, китайском языках и вставлять математические знаки, создали стандарт <strong>Unicode</strong>.</p><ul><li><strong>UTF-16:</strong> отводит 2 байта (16 бит) на каждый символ базовой плоскости (<code>2<sup>16</sup> = 65 536</code> символов). Код русской «А» — <code>U+0410</code> (1040).</li><li><strong>UTF-8:</strong> кодировка переменной длины (латиница занимает 1 байт, кириллица — 2 байта, знаки вроде <code>€</code> — 3 байта), основной стандарт интернета.</li></ul>"
+      },
+      {
+        title: "5. Почему в тексте появляются «кракозябры»?",
+        body: "<p>Если текстовый файл сохранили в одной 8-битной кодировке (например, <strong>Windows-1251</strong>), а открыли в программе, которая читает его как <strong>КОИ8-Р</strong>, двоичные числа в файле остаются теми же, но программа подставляет вместо них другие буквы из другой таблицы.</p><p>Например, байт <code>11000000</code> (192) в Windows-1251 означает букву <strong>«А»</strong>, а в КОИ8-Р — букву <strong>«ю»</strong>!</p>"
+      },
+      {
+        title: "6. Формула расчёта объёма текстового сообщения",
+        body: "<p>Информационный объём текста <strong>I</strong> вычисляется по формуле:</p><p><code>I = K &times; i</code>, где <strong>K</strong> — количество всех символов в тексте (включая пробелы и знаки препинания!), а <strong>i</strong> — информационный вес одного символа (8 бит в Windows-1251/КОИ8-Р или 16 бит в UTF-16).</p>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Practical Work #9 Instructions
+    const pwSteps = [
+      {
+        title: "Способ 1. Определение кода через диалог «Вставка → Символ» (MS Word / LibreOffice Writer)",
+        body: "<ol><li>Откройте текстовый процессор (<strong>Microsoft Word</strong> или <strong>LibreOffice Writer</strong>).</li><li>Перейдите во вкладку меню <strong>Вставка &rarr; Символ &rarr; Другие символы</strong> (в LibreOffice: <strong>Вставка &rarr; Специальный символ</strong>).</li><li>Выберите нужный символ в таблице (например, русскую букву <strong>«А»</strong> или знак <strong>«©»</strong>).</li><li>В нижней части окна найдите поле <strong>«Код знака»</strong> и переключите выпадающий список форматов: <strong>Юникод (шестн.)</strong> покажет <code>0410</code>, <strong>Кириллица (дес.)</strong> — код Windows-1251 (<code>192</code>), а <strong>ASCII (дес.)</strong> — код для латиницы и цифр.</li></ol>"
+      },
+      {
+        title: "Способ 2. Мгновенная проверка кода Unicode комбинацией Alt + X",
+        body: "<ol><li>Напечатайте в документе Word или LibreOffice Writer нужный символ (например, букву <code>Я</code> или символ <code>€</code>).</li><li>Поставьте текстовый курсор сразу <strong>после</strong> этого символа.</li><li>Нажмите сочетание клавиш <strong>Alt + X</strong> (на английской раскладке). Символ мгновенно превратится в свой шестнадцатеричный код Unicode (например, <code>Я</code> &rarr; <code>042F</code>, <code>€</code> &rarr; <code>20AC</code>).</li><li>Повторное нажатие <strong>Alt + X</strong> вернёт исходный символ обратно.</li></ol>"
+      },
+      {
+        title: "Способ 3. Ввод символа по десятичному коду с цифровой клавиатуры (Alt-коды)",
+        body: "<ol><li>Включите индикатор <strong>Num Lock</strong> на правой цифровой клавиатуре.</li><li>Зажмите и удерживайте клавишу <strong>Alt</strong>.</li><li>Наберите на цифровом блоке десятичный код символа в Windows-1251 с ведущим нулём (например, <strong>Alt + 0192</strong> введёт русскую <code>А</code>, <strong>Alt + 0169</strong> — знак авторского права <code>©</code>, а <strong>Alt + 65</strong> без нуля — латинскую <code>A</code> из ASCII).</li><li>Отпустите клавишу <strong>Alt</strong> — символ появится в тексте.</li></ol>"
+      }
+    ];
+
+    function setPwStep(idx, btnEl) {
+      document.querySelectorAll('#pwButtons .step-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const item = pwSteps[idx];
+      document.getElementById('pwDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Live Character Code Explorer
+    function toBin(num, bits) {
+      return num.toString(2).padStart(bits, '0');
+    }
+
+    function toHex(num, digits) {
+      return num.toString(16).toUpperCase().padStart(digits, '0');
+    }
+
+    function utf8Bytes(ch) {
+      const encoder = new TextEncoder();
+      return Array.from(encoder.encode(ch));
+    }
+
+    function pickPreset(ch, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('charInput').value = ch;
+      inspectChar(ch);
+    }
+
+    function inspectChar(raw) {
+      const cardsBox = document.getElementById('charCodeCards');
+      const noteBox = document.getElementById('charNoteBox');
+
+      if (!raw || raw.length === 0) {
+        cardsBox.innerHTML = "<p style='color:#64748b;'>Введите один символ в поле выше.</p>";
+        noteBox.innerHTML = "Ожидание ввода символа...";
+        return;
+      }
+
+      const ch = raw[0];
+      const uCode = ch.codePointAt(0);
+      const isAscii = uCode <= 127;
+      const cp1251 = Object.prototype.hasOwnProperty.call(CP1251_MAP, ch) ? CP1251_MAP[ch] : (isAscii ? uCode : null);
+      const koi8r = Object.prototype.hasOwnProperty.call(KOI8R_MAP, ch) ? KOI8R_MAP[ch] : (isAscii ? uCode : null);
+      const u8 = utf8Bytes(ch);
+
+      const displayCh = ch === ' ' ? 'Пробел (␣)' : ch;
+
+      const asciiHtml = isAscii
+        ? `<p>Десятичный: <strong>${uCode}</strong></p>
+           <p>Шестнадцатеричный: <code>0x${toHex(uCode, 2)}</code></p>
+           <div class="big-bin">${toBin(uCode, 8)}</div>
+           <p style="font-size:12px; color:#475569;">Входит в базовую часть (0–127)</p>`
+        : `<p style="color:#b91c1c; font-weight:600;">Отсутствует в базовой таблице ASCII (0–127)</p>
+           <p style="font-size:12px; color:#475569;">Требуется национальная 8-битная таблица или Unicode.</p>`;
+
+      const winHtml = cp1251 !== null
+        ? `<p>Десятичный: <strong>${cp1251}</strong> (Alt+0${cp1251})</p>
+           <p>Шестнадцатеричный: <code>0x${toHex(cp1251, 2)}</code></p>
+           <div class="big-bin">${toBin(cp1251, 8)}</div>
+           <p style="font-size:12px; color:#475569;">Вес символа: 8 бит (1 байт)</p>`
+        : `<p style="color:#b91c1c; font-weight:600;">Нет в таблице Windows-1251</p>`;
+
+      const koiHtml = koi8r !== null
+        ? `<p>Десятичный: <strong>${koi8r}</strong></p>
+           <p>Шестнадцатеричный: <code>0x${toHex(koi8r, 2)}</code></p>
+           <div class="big-bin">${toBin(koi8r, 8)}</div>
+           <p style="font-size:12px; color:#475569;">Вес символа: 8 бит (1 байт)</p>`
+        : `<p style="color:#b91c1c; font-weight:600;">Нет в таблице КОИ8-Р</p>`;
+
+      const uniHtml = `
+        <p>Код Unicode: <strong>U+${toHex(uCode, 4)}</strong> (дес. <strong>${uCode}</strong>)</p>
+        <p>UTF-16 (2 байта): <code>${toBin(uCode, 16).slice(0,8)} ${toBin(uCode, 16).slice(8)}</code></p>
+        <p style="margin-top:6px;">UTF-8 (${u8.length} байт): <code>${u8.map(b => '0x' + toHex(b, 2)).join(' ')}</code></p>
+      `;
+
+      cardsBox.innerHTML = `
+        <div class="code-card"><h4>1. Базовая ASCII</h4>${asciiHtml}</div>
+        <div class="code-card"><h4>2. Windows-1251</h4>${winHtml}</div>
+        <div class="code-card"><h4>3. КОИ8-Р (KOI8-R)</h4>${koiHtml}</div>
+        <div class="code-card"><h4>4. Unicode (UTF-16 / UTF-8)</h4>${uniHtml}</div>
+      `;
+
+      if (ch === 'А') {
+        noteBox.innerHTML = `<strong>Сравните для символа «${displayCh}»:</strong> в Windows-1251 это 192 (<code>11000000</code>), в КОИ8-Р — 225 (<code>11100001</code>), а в Unicode — 1040 (<code>U+0410</code>). Обратите внимание, что внешне похожая латинская «A» имеет совсем другой код — 65!`;
+      } else if (ch === 'A') {
+        noteBox.innerHTML = `<strong>Вывод для «${displayCh}»:</strong> латинские буквы и цифры входят в базовую ASCII (0–127), поэтому их код <strong>65</strong> (<code>01000001</code>) полностью совпадает в ASCII, Windows-1251, КОИ8-Р и Unicode!`;
+      } else if (ch === 'Ё' || ch === 'ё') {
+        noteBox.innerHTML = `<strong>Особенность буквы «${displayCh}»:</strong> в Windows-1251, КОИ8-Р и Unicode буква Ё вынесена за пределы основного алфавитного диапазона А–Я, поэтому при компьютерной сортировке её часто обрабатывают отдельно.`;
+      } else {
+        noteBox.innerHTML = `<strong>Символ «${displayCh}»:</strong> в текстовом процессоре Word или LibreOffice Writer наберите символ и нажмите <strong>Alt + X</strong> — вы увидите шестнадцатеричный код Unicode <code>${toHex(uCode, 4)}</code>.`;
+      }
+    }
+
+    // Stage 3 — Practice 1: Matching Encoding Features
+    const sortItemsData = [
+      { id: 0, text: "Содержит ровно 128 символов: латиницу, цифры, знаки препинания и управляющие коды", type: "ascii" },
+      { id: 1, text: "Русские буквы А–Я расположены строго по алфавиту (коды 192–223), 1 символ = 1 байт", type: "win" },
+      { id: 2, text: "Позволяет одновременно использовать все языки мира, иероглифы и эмодзи (UTF-16: 2 байта)", type: "uni" },
+      { id: 3, text: "8-битная кириллическая кодировка, где буквы упорядочены по фонетическому сходству с латиницей", type: "koi" },
+      { id: 4, text: "Код символа в MS Word проверяется комбинацией клавиш Alt + X (например, 0410 для «А»)", type: "uni" },
+      { id: 5, text: "Символ можно ввести в Windows комбинацией Alt + 0192 на цифровой клавиатуре", type: "win" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      const container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(item => `
+        <div class="sort-item">
+          <div class="sort-item-text">${item.text}</div>
+          <div class="sort-btns">
+            <button class="choice-pill" id="sort-${item.id}-ascii" onclick="pickSort(${item.id}, 'ascii')">ASCII</button>
+            <button class="choice-pill" id="sort-${item.id}-win" onclick="pickSort(${item.id}, 'win')">Windows-1251</button>
+            <button class="choice-pill" id="sort-${item.id}-koi" onclick="pickSort(${item.id}, 'koi')">КОИ8-Р</button>
+            <button class="choice-pill" id="sort-${item.id}-uni" onclick="pickSort(${item.id}, 'uni')">Unicode</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['ascii', 'win', 'koi', 'uni'].forEach(k => {
+        document.getElementById(`sort-${id}-${k}`).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      const fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите кодировку для всех 6 утверждений перед проверкой.";
+        return;
+      }
+      let correct = 0;
+      sortItemsData.forEach(item => {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 характеристик кодировок определены безошибочно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = `Верно определено ${correct} из 6. Подсказка: 128 символов — ASCII; А=192 и Alt+0192 — Windows-1251; фонетический порядок — КОИ8-Р; все языки и Alt+X — Unicode.`;
+      }
+    }
+
+    // Stage 3 — Practice 2: Code Calculations
+    function checkCodeCalcTask() {
+      const v1 = document.getElementById('dec1').value.trim();
+      const v2 = document.getElementById('dec2').value.trim();
+      const v3 = document.getElementById('dec3').value.trim().toUpperCase();
+      const fb = document.getElementById('codeCalcFeedback');
+
+      if (!v1 || !v2 || !v3) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните все три поля ответа перед проверкой.";
+        return;
+      }
+
+      const ok1 = (v1 === "69");
+      const ok2 = (v2 === "196");
+      const ok3 = (v3 === "C"); // Latin C (67)
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! A(65)→B(66)→C(67)→D(68)→E(69); А(192)→Б(193)→В(194)→Г(195)→Д(196); 01000011₂ = 67 → латинская буква C.";
+        practiceSolved[1] = true;
+      } else {
+        const hints = [];
+        if (!ok1) hints.push("1) E — пятая буква латиницы: 65 + 4 = 69");
+        if (!ok2) hints.push("2) Д — пятая буква кириллицы: 192 + 4 = 196");
+        if (!ok3) hints.push("3) 01000011₂ = 64 + 2 + 1 = 67 → это латинская буква C (проверьте английскую раскладку!)");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть неточности. Разбор: " + hints.join("; ");
+      }
+    }
+
+    // Stage 3 — Practice 3: Information Volume
+    function checkVolumeTask() {
+      const winB = document.getElementById('volWinBytes').value;
+      const uniB = document.getElementById('volUniBytes').value;
+      const uniBit = document.getElementById('volUniBits').value;
+      const fb = document.getElementById('volumeFeedback');
+
+      if (!winB || !uniB || !uniBit) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите значения во всех трёх полях расчёта.";
+        return;
+      }
+
+      if (winB === "25" && uniB === "50" && uniBit === "400") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! В Windows-1251 (1 байт/символ): 25 × 1 = 25 байт. В UTF-16 (2 байта/символ): 25 × 2 = 50 байт, или 50 × 8 = 400 бит.";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Ошибка в расчёте. Проверьте: K = 25 символов. В Windows-1251 вес 1 байт → 25 байт. В UTF-16 вес 2 байта (16 бит) → 50 байт = 400 бит.";
+      }
+    }
+
+    // Stage 4: Quiz Data
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Сколько различных символов можно закодировать с помощью одного байта (8 бит)?",
+        options: [
+          "128 символов",
+          "256 символов",
+          "512 символов",
+          "65 536 символов"
+        ],
+        answer: 1,
+        explain: "По формуле N = 2^i для i = 8 бит получаем N = 2^8 = 256 различных кодовых комбинаций (от 0 до 255)."
+      },
+      {
+        type: "single",
+        q: "2. Какой диапазон кодов в таблице ASCII является международным стандартом и совпадает в Windows-1251, КОИ8-Р и Unicode?",
+        options: [
+          "Коды от 0 до 127",
+          "Коды от 128 до 255",
+          "Коды от 1040 до 1103",
+          "Коды от 256 до 512"
+        ],
+        answer: 0,
+        explain: "Первые 128 кодов (0–127) — базовая таблица ASCII (латиница, цифры, знаки препинания и управляющие символы), единая для всех кодировок."
+      },
+      {
+        type: "single",
+        q: "3. Какое сочетание клавиш в текстовом процессоре (Word / LibreOffice Writer) позволяет мгновенно увидеть шестнадцатеричный код Unicode символа, стоящего перед курсором?",
+        options: [
+          "Ctrl + C",
+          "Alt + X",
+          "Shift + F3",
+          "Ctrl + Z"
+        ],
+        answer: 1,
+        explain: "Сочетание Alt + X преобразует символ перед курсором в его 16-ричный код Unicode и обратно."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА верных утверждения о кодировке Unicode:",
+        options: [
+          "В кодировке UTF-16 каждый символ базовой плоскости занимает 2 байта (16 бит)",
+          "Unicode позволяет кодировать только английские и русские буквы",
+          "В таблице Unicode русская заглавная буква «А» имеет шестнадцатеричный код U+0410 (1040)",
+          "В Unicode пробел не имеет собственного двоичного кода"
+        ],
+        answers: [0, 2],
+        explain: "В UTF-16 на символ отводится 2 байта, а код кириллической буквы «А» равен U+0410 (1040 в десятичной системе). Пробел обязательно кодируется (код 32)."
+      },
+      {
+        type: "single",
+        q: "5. Почему при открытии файла, сохранённого в Windows-1251, в программе с кодировкой КОИ8-Р вместо русского текста видны нечитаемые символы («кракозябры»), а английские слова читаются правильно?",
+        options: [
+          "Файл повреждён компьютерным вирусом",
+          "Коды латиницы (0–127) в обеих таблицах одинаковы, а коды русских букв (128–255) не совпадают",
+          "В КОИ8-Р вообще нет русских букв",
+          "Английские буквы хранятся в десятичном, а русские — в двоичном алфавите"
+        ],
+        answer: 1,
+        explain: "Первая половина таблицы (0–127) едина для обеих кодировок, а кириллица во второй половине (128–255) размещена под разными номерами."
+      },
+      {
+        type: "number",
+        q: "6. В кодировке Windows-1251 десятичный код русской строчной буквы «а» равен 224. Чему равен десятичный код буквы «г» в этой же кодировке? (Введите только число)",
+        validAnswers: ["227"],
+        explain: "Буквы идут строго подряд: а = 224, б = 225, в = 226, г = 227."
+      },
+      {
+        type: "single",
+        q: "7. Текст из 40 символов перекодировали из 8-битной кодировки Windows-1251 в 16-битную кодировку Unicode (UTF-16). Как изменился его информационный объём?",
+        options: [
+          "Уменьшился в 2 раза (на 40 байт)",
+          "Увеличился в 2 раза (на 40 байт)",
+          "Не изменился",
+          "Увеличился на 8 бит"
+        ],
+        answer: 1,
+        explain: "Было 40 × 1 = 40 байт, стало 40 × 2 = 80 байт — объём увеличился ровно в 2 раза (на 40 байт)."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, idx) => {
+        let inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="checkbox" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "number") {
+          inputsHtml = `<input type="text" id="q_num_${idx}" class="text-input" placeholder="Введите число (например: 227)">`;
+        }
+        return `
+          <div class="quiz-question" id="q_block_${idx}">
+            <h4>${item.q}</h4>
+            ${inputsHtml}
+            <div class="q-explain" id="q_exp_${idx}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+
+      quizData.forEach((item, idx) => {
+        const expEl = document.getElementById(`q_exp_${idx}`);
+        let isCorrect = false;
+
+        if (item.type === "single") {
+          const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          const checkedNodes = Array.from(document.querySelectorAll(`input[name="q_${idx}"]:checked`));
+          const vals = checkedNodes.map(n => Number(n.value)).sort((a, b) => a - b);
+          const expected = [...item.answers].sort((a, b) => a - b);
+          if (vals.length === expected.length && vals.every((v, i) => v === expected[i])) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          const raw = (document.getElementById(`q_num_${idx}`).value || "").trim().toLowerCase();
+          if (item.validAnswers.includes(raw)) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+      let gradeText = "";
+      let gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      const sName = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim() || "7 класс";
+      const practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = `${practiceCount} из 3 тренажёров выполнено`;
+      document.getElementById('resScoreText').textContent = `${score} из ${total} баллов (${pct}%)`;
+
+      const badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      const resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setPwStep(0, document.querySelector('#pwButtons .step-chip'));
+    inspectChar('А');
+    renderSortTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
